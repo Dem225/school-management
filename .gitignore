@@ -1,0 +1,29 @@
+# Environnements virtuels et fichiers de configuration locaux
+.env/
+.env
+.venv/
+venv/
+env/
+pyvenv.cfg
+
+# Bases de données (données réelles / mots de passe)
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+*.sql
+
+# Logs (peuvent contenir des noms d'utilisateurs et des actions sensibles)
+*.log
+
+# Fichiers temporaires / brouillons locaux
+revoire.txt
+texte.texx
+*.tmp
+*.bak
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
