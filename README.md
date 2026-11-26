@@ -55,10 +55,14 @@ school-management/
 │   ├── util_Matricule.py        # Génération de matricules
 │   └── logger.py                # Système de journalisation
 │
-├── MANAGER.db                   # Base de données SQLite
+├── .gitignore                   # Fichiers exclus du dépôt (venv, DB, logs…)
 ├── main.py                      # Point d'entrée de l'application
-├── utils_connexion.py           # Gestion de la connexion utilisateur
-└── sauvegade.log                # Fichier de logs
+└── utils_connexion.py           # Gestion de la connexion utilisateur
+
+Fichiers locaux (non versionnés, voir .gitignore) :
+MANAGER.db                       # Base de données SQLite
+sauvegade.log                    # Fichier de logs
+.env/ ou venv/                  # Environnement virtuel
 ```
 
 Architecture
@@ -97,7 +101,9 @@ venv\Scripts\activate         # Windows
 python main.py
 ```
 
-> La base de données `MANAGER.db` (SQLite) est créée/utilisée automatiquement, aucune configuration supplémentaire n'est nécessaire.
+> La base de données `MANAGER.db` (SQLite) est créée/utilisée automatiquement, aucune configuration supplémentaire n'est nécessaire. Elle est ignorée par Git : ne la commitez pas.
+
+> Les mots de passe sont stockés sous forme d'empreintes PBKDF2-HMAC-SHA256 (`utils/securite_mdp.py`). Les anciens mots de passe en clair sont convertis automatiquement lors de la première connexion réussie.
 
  Utilisation
 

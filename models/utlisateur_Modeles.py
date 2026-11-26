@@ -1,4 +1,9 @@
 from database.DB import ManagerBase
+from utils.securite_mdp import (
+    est_hache,
+    hacher_mot_de_passe,
+    verifier_mot_de_passe,
+)
 import sqlite3
 class Utilisateur(ManagerBase):
     def __init__(self):
@@ -24,7 +29,7 @@ class Utilisateur(ManagerBase):
             self.cusor.execute("""
                 INSERT INTO users (nom, role, user_name, password)
                 VALUES (?, ?, ?, ?)
-            """, (nom, role, user_name, password))
+            """, (nom, role, user_name, hacher_mot_de_passe(password)))
             self.connecte.commit()
             return {"succes": True}     
         except sqlite3.IntegrityError as e:
@@ -63,15 +68,35 @@ class Utilisateur(ManagerBase):
             UPDATE users 
             SET  password= ?
             WHERE id = ?
-        """, ( password, id_user))
+        """, (hacher_mot_de_passe(password), id_user))
         self.connecte.commit()
         
 
-
+ 
       
     def verifier_identifiants(self, user_name, password):
-        self.cusor.execute("SELECT * FROM users WHERE user_name = ? AND password = ?", (user_name, password))
-        return self.cusor.fetchone() 
+        """Vérifie les identifiants et migre automatiquement les mots de passe en clair."""
+        self.cusor.execute("SELECT * FROM users WHERE user_name = ?", (user_name,))
+        compte = self.cusor.fetchone()
+        if not compte:
+            return None
+
+        mot_de_passe_stocke = compte[4]
+        if not verifier_mot_de_passe(password, mot_de_passe_stocke):
+            return None
+
+        if not est_hache(mot_de_passe_stocke):
+            # Ancien mot de passe en clair : on le remplace par une empreinte.
+            empreinte = hacher_mot_de_passe(password)
+            self.cusor.execute(
+                "UPDATE users SET password = ? WHERE id = ?",
+                (empreinte, compte[0]),
+            )
+            self.connecte.commit()
+            self.cusor.execute("SELECT * FROM users WHERE id = ?", (compte[0],))
+            compte = self.cusor.fetchone()
+
+        return compte
 
     def get_student_id_from_user_id(self,id_user):
         self.cusor.execute("SELECT * FROM students WHERE id_user = ?", (id_user,))

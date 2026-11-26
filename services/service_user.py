@@ -64,7 +64,9 @@ class GestionAdmin:
     def rechercher_utilisateur(self):
         id_user = input("Entrez votre id_user : ").strip()
         resultat=self.modele_user.rechercher_utilisateur(id_user)
-        print(f" \n Recherch Result:" ,resultat)
+        # On n'affiche jamais les mots de passe (même hachés).
+        for i in resultat:
+            print(f"ID : {i[0]}, NAME : {i[1]}, ROLE : {i[2]}, USER_NAME : {i[3]}")
         logging.info(f"UNE RECHERCHE A ÉTÉ ÈFFECTUER PAR LA ID  {id_user}")
         return resultat
     
@@ -72,7 +74,7 @@ class GestionAdmin:
         print("\n ")
         resultat=self.modele_user.liste_tout_utilisateur()
         for i in resultat:
-            print(f"ID : {i[0]}, NAME : {i[1]}, ROLE : {i[2]}, USER_NAME : {i[3]}, WORD PASS: {i[4]}")
+            print(f"ID : {i[0]}, NAME : {i[1]}, ROLE : {i[2]}, USER_NAME : {i[3]}")
             logging.info("UNE RECHERCHE A ÉTÉ ÉFFECTUÉ !")
          
     def modifiers_utilisateur_nom(self):
@@ -95,7 +97,7 @@ class GestionAdmin:
         id_students=input("Entrez id_students : ").strip()
         password=input("Entrez le nouveux password : ").strip()
         self.modele_user.modifier_utilisateur_password(password,id_students)
-        print(f" \n le nom a été modifier pour : {password}")
+        print("\n Le mot de passe a été modifié avec succès.")
         logging.info(f"UNE MODIFICATION SUR  LE MOT DE PASSE  D'UN UTILISATEUR A  L'ID  : ({id_students} )")
     
 
